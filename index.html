@@ -33,33 +33,56 @@ footer { color:var(--muted); font-size:12px; margin-top:14px; }
 <p class="sub">Check whether a car has already been suggested before submitting it.</p>
 </header>
 <label class="search"><span>⌕</span><input id="q" type="search" placeholder="Search car names…" autocomplete="off" autofocus></label>
-<div class="meta"><span id="count">39 cars</span><span>Names only</span></div>
+<div class="meta"><span id="count">Loading cars…</span><span>Names only</span></div>
 <ol id="results"></ol>
 <div class="empty" id="empty">No matching car found.</div>
 <footer>Search is instant. This page does not collect or send search terms anywhere.</footer>
 </main>
 <script>
-const cars = ["2017 Ford F-150 Raptor", "Plymouth Hemi 'Cuda Convertible", "Ferrari Modulo", "Ferrari F8 Spider", "Ferrari 575 GTZ Zagato", "Ferrari 550 Barchetta Pininfarina", "Ferrari 812 Competizione", "Ferrari F355", "Ferrari 512 BB", "Ferrari F355 Spider", "Ferrari 250 GTO", "Ferrari SP-8", "Ferrari F80", "Ferrari 250 GTO Breadvan", "Ferrari 400i", "Polestar 5", "Toyota Crown Comfort YXS10", "Mercedes-Benz SL73 AMG", "Mercedes-AMG ONE", "Fisker Ocean", "Karma Revero", "Fisker Karma", "Karma Eximius 1", "Toyota Corona Premio T210", "Hudson Hornet", "Toyota GR Corolla", "Toyota Corolla Compressor", "Ford sierra sapphire", "Ferrari 348 Challenge", "Ford sierra sapphire cosworth 4x4", "Volvo 780", "Cadillac XLR-V", "Nissan Armada Nismo", "Cupra Formentor VZ5", "Shelby Series 1", "Subaru Forester Ultimate Customised Kit Special Edition", "Subaru STI E-RA", "Subaru XT", "Subaru Baja"];
+let cars = [];
 const q = document.getElementById('q');
 const results = document.getElementById('results');
 const count = document.getElementById('count');
 const empty = document.getElementById('empty');
+
 function render() {
   const term = q.value.trim().toLocaleLowerCase();
-  const matches = cars.filter(name => name.toLocaleLowerCase().includes(term));
-  results.replaceChildren(...matches.map((name, i) => {
+  const matches = cars
+    .map((name, index) => ({ name, index }))
+    .filter(item => item.name.toLocaleLowerCase().includes(term));
+
+  results.replaceChildren(...matches.map(({ name, index }) => {
     const li = document.createElement('li');
     const num = document.createElement('span');
     num.className = 'num';
-    num.textContent = String(cars.indexOf(name) + 1).padStart(3, '0');
+    num.textContent = String(index + 1).padStart(3, '0');
     li.append(num, document.createTextNode(name));
     return li;
   }));
+
   count.textContent = `${matches.length} of ${cars.length} cars`;
   empty.style.display = matches.length ? 'none' : 'block';
 }
+
+fetch('cars.txt')
+  .then(res => {
+    if (!res.ok) throw new Error('Could not load cars.txt');
+    return res.text();
+  })
+  .then(text => {
+    cars = text
+      .split(/\r?\n/)
+      .map(line => line.trim())
+      .filter(Boolean);
+    render();
+  })
+  .catch(() => {
+    count.textContent = 'Error loading list';
+    empty.textContent = 'Could not load cars.txt. Make sure it is in the same folder as index.html.';
+    empty.style.display = 'block';
+  });
+
 q.addEventListener('input', render);
-render();
 </script>
 </body>
 </html>

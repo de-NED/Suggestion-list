@@ -21,7 +21,7 @@ Audi R8 Spyder
 Citroën C3 Pluriel
 Lamborghini Reventón
 Chevrolet Equinox
-Renault 5 Turbo 3E
+Renault 5 Turbo 3E (accepted ✅)
 Bavarian Motor Works X5 M60i (G05)
 Mazda MX 5 (ND)
 Mitsubishi lancer evo 6 wrc
@@ -133,7 +133,7 @@ Bentley Mulsanne Speed
 Bavarian Motor Works i8
 Bavarian Motor Works 1602 Elektro Antrieb
 Bugatti EB 18/4 Veyron Concept
-Suzuki Alto
+Suzuki Alto (accepted ✅)
 Kia Bongo
 Kia K5 Gt
 Kia Optima Hybrid
@@ -180,7 +180,7 @@ Mercedes Benz MB100 (W631)
 Mercedes Benz ML320
 Ferrari 12 Cilindri
 Ferrari 12 Cilindri Spider
-Mercedes Benz Sprinter (W906)
+Mercedes Benz Sprinter (W906) (accepted ✅)
 Austin Healey Sprite
 2015 Ford Taurus SHO
 2006 Ford F 250 Super Chief Concept
@@ -190,7 +190,7 @@ Sin R1
 Toyota ProAce
 Lada 2120 Nadezhda
 Lada Samara
-Lada Aura
+Lada Aura (accepted ✅)
 Lada El Lada
 Lamborghini Temerario Spyder
 Ford GT90
@@ -329,7 +329,7 @@ Hennessey Venom F5
 Hennessey Blackbird
 Jaguar XK Convertible
 Jaguar E Type
-Jaguar E Type Roadster (S1)
+Jaguar E Type Roadster (S1) (accepted ✅)
 Jaguar XKR 4.2 S (X100)
 Jaguar XJ L
 Aston Martin Vantage Safety Car
@@ -345,7 +345,7 @@ Tesla Roadster 2.0
 Chevrolet Onix RS
 Chevrolet Corvette C6.R
 Jaguar F Type Convertible
-Tucker 48
+Tucker 48 (accepted ✅)
 Chrysler Turbine Car
 DeLorean time machine
 Tatra 77A
@@ -410,7 +410,7 @@ Honda Fit/Jazz
 2009 Bavarian Motor Works ActiveHybrid7
 Ford Transit LWB (XJ220 Test Mule)
 Czinger 21C
-Isuzu D Max
+Isuzu D Max (accepted ✅)
 Bentley Continental GT Convertible
 Toyota CH R
 2015 Nissan GT R LM NISMO
@@ -459,7 +459,7 @@ Ford AU Falcon
 Lexus IS500 F
 Lotus Emira
 SSC Ultimate Aero TT
-Callaway Sledgehammer
+Callaway Sledgehammer (accepted ✅)
 Lotus Evija
 Alfa Romeo Cuorerosso
 Aston Martin DB9 Volante
@@ -479,10 +479,10 @@ Audi RS6 GT
 Rinspeed Zazen
 Maybach 57
 Brabus Bodo
-Ford Pinto
+Ford Pinto (accepted ✅)
 Dodge Dakota R/T
 Dodge M80 Concept
-Terradyne Gurkha LAPV
+Terradyne Gurkha LAPV (accepted ✅)
 RUF CTR3 EVO
 Alfa Romeo 155 V6 TI DTM
 Ford Performance Vehicles F6
@@ -516,7 +516,7 @@ Porsche 911 GT1 Straßenversion
 Porsche 911 Turbo (930)
 Porsche 550 Spyder
 Aston Martin V8 Vantage
-Porsche C88
+Porsche C88 (accepted ✅)
 Jaguar CX75
 Aston Martin DB5
 2015 Aston Martin DB10
@@ -535,7 +535,7 @@ Dodge Challenger R/T
 Toyota Supra (A90)
 Toyota GR Supra RZ
 Volkswagen Beetle GSR Limited Edition
-Honda Fit/Jazz
+Honda Fit/Jazz (accepted ✅)
 1986 Bavarian Motor Works M635CSi
 Lazareth Renault Twingo V8 Trophy
 Bugatti Veyron Super Sport
@@ -667,7 +667,7 @@ Ferrari California
 Porsche 944 Turbo
 Ford Performance Vehicles Pursuit Ute
 Mercedes AMG GT Black Series
-Saab 9-3 Viggen
+Saab 9-3 Viggen (accepted ✅)
 Mercedes SLK55 AMG Black Series
 Pacific Umamusume BMW M4 GT3
 Pacific Umamusume BMW M4 GT3
@@ -682,7 +682,7 @@ Porsche 962
 Porsche 911 GT1
 Porsche Group C Duo
 2017 Mercedes-Benz S-Class AMG S 65
-Mercedes-Benz S600 W221 Pullman Guard
+Mercedes-Benz S600 W221 Pullman Guard (accepted ✅)
 Peel P45
 Audi RS6 C6 Avant
 Audi Q7 V12 TDI
@@ -732,12 +732,12 @@ Volkswagen Up! GTI
 Mclaren 788HS
 Renault Laguna 2 GTS
 Toyota GT-One (TS020)
-Lotus Esprit V8
+Lotus Esprit V8 (accepted ✅)
 Pagani Huayra Tricolore
 Audi TT MK1
 Toyota Corolla Verso
 Oldsmobile F-85 Jetfire
-Ferrari 612 Scaglietti
+Ferrari 612 Scaglietti (accepted ✅)
 LEGO Bugatti Chiron
 Jeepney
 Faraday Future FF 91
@@ -748,7 +748,7 @@ Lamborghini SC20
 Lamborghini Aventador J
 Genesis X Skorpio
 Ferrari F430 Scuderia Spider 16M
-BMW Skytop
+BMW Skytop (accepted ✅)
 Porsche 935K3
 Honda Integra Type R (DC5)
 BMW Vision M Next

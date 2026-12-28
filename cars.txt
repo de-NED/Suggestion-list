@@ -1,3 +1,11 @@
+Fazer MK2
+GMC Hummer EV
+Škoda Elroq vRS
+Dacia Striker
+2020 Polestar 1
+Chrysler TC by Maserati
+Chevrolet Lacetti
+2015 Mitsubishi Lancer Evolution X Final Edition
 Audi A6 Allroad (C5)
 SAAB 9-3x
 BMW Z4 E89
@@ -66,7 +74,7 @@ Volkswagen Touareg R (MK3)
 Chevrolet Spark (M400)
 Renault Helem V6
 Honda e:N1
-Lamborghini Murciélago LP640
+Lamborghini Murciélago LP640 (accepted ✅)
 Mercedes Benz AMG GT55 Coupe (C192)
 Kia Proceed GT
 Alfa Romeo 159 Ti
@@ -84,7 +92,7 @@ Land Rover Range Rover Evoque HSE Convertible (L538)
 Volkswagen T Roc Cabriolet
 Nissan Silvia Varietta (S15)
 Hammerhead Eagle i Thrust "Geoff"
-1963 Hillman Imp
+1963 Hillman Imp (accepted ✅)
 Chevrolet Camaro ZL1 NASCAR Garage 56
 Dacia Duster
 Jaguar I Pace
@@ -102,7 +110,7 @@ Land Rover Range Rover (L405)
 Volkswagen Sharan (Typ 7N)
 Daihatsu charade turbo
 Dodge Neon SRT 4
-Genesis GV60
+Genesis GV60 (accepted ✅)
 Bugatti Divo
 Lamborghini Essenza SCV12
 Bugatti 18/3 Chiron
@@ -113,7 +121,7 @@ Lamborghini Canto
 Jeep Cherokee (KL)
 Lamborghini Càla
 Mercedes Benz ML 430 Popemobile
-General Motors EV1
+General Motors EV1 (accepted ✅)
 Bavarian Motor Works i8 Roadster
 Infiniti G35 Sedan
 Honda Insight (ZE1)
@@ -161,11 +169,11 @@ Lamborghini Temerario
 Ferrari Dino 206 GT
 Ferrari Monza SP2
 Dodge Viper SRT 10 Convertible (ZB I)
-Aston Martin Rapide S
+Aston Martin Rapide S (accepted ✅)
 Volkswagen ID Buzz
 Rolls Royce Phantom VII
 Ford Aspire
-BYD Seagull
+BYD Seagull (accepted ✅)
 Lotus Elan
 Bavarian Motor Works Z4 M40i (G29)
 Chevrolet Corvette Grand Sport (C6)
@@ -246,7 +254,7 @@ Shelby Series 1
 Cupra Formentor VZ5
 Nissan Armada Nismo
 Cadillac XLR V
-Volvo 780
+Volvo 780 (accepted ✅)
 Ford sierra sapphire cosworth 4x4
 Ferrari 348 Challenge
 Ford sierra sapphire
@@ -277,7 +285,7 @@ Ferrari F8 Spider
 Ferrari Modulo
 Plymouth Hemi 'Cuda Convertible
 2017 Ford F 150 Raptor
-Buick Regal GNX
+Buick Regal GNX (accepted ✅)
 Lamborghini Urraco
 Audi A8 L Horch
 Ferrari 348 Spider
@@ -363,7 +371,7 @@ Chevrolet El Camino SS 454
 Skoda Rapid
 Skoda Rapid Spaceback
 Toyota Sienna
-Chevrolet Cruze
+Chevrolet Cruze (accepted ✅)
 Mercedes 600 Pullman
 CUPRA UrbanRebel Concept
 Audi S3 (8L)
@@ -407,7 +415,7 @@ Mercedes AMG G 63 (W465)
 The Junker
 Porsche Mission S
 Honda Fit/Jazz
-2009 Bavarian Motor Works ActiveHybrid7
+2009 Bavarian Motor Works ActiveHybrid7 (accepted ✅)
 Ford Transit LWB (XJ220 Test Mule)
 Czinger 21C
 Isuzu D Max (accepted ✅)
@@ -486,7 +494,7 @@ Terradyne Gurkha LAPV (accepted ✅)
 RUF CTR3 EVO
 Alfa Romeo 155 V6 TI DTM
 Ford Performance Vehicles F6
-2024 Kia EV6 GT
+2024 Kia EV6 GT (accepted ✅)
 Audi RS5
 2018 Jaguar XE SV Project 8
 Morris Minor
@@ -720,7 +728,7 @@ Bentley blower
 Lucid Gravity
 Porsche 914-8
 Audi E-Tron
-Ferrari Luce
+Ferrari Luce (accepted ✅)
 Citroen Xsara Picasso
 Saleen S1 Street
 Volvo S80 V8

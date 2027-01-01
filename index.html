@@ -3,86 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>suggestion list | cf (CarFigures)</title>
+<meta name="theme-color" content="#090d16">
+<title>CarFigures | Community Hub</title>
 <style>
-:root { color-scheme: dark; --bg:#101216; --panel:#191d24; --line:#2b313b; --muted:#9ba5b4; --text:#f2f4f7; --accent:#d94b4b; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; }
-main { width:min(760px, calc(100% - 32px)); margin:48px auto; }
-header { margin-bottom:22px; }
-.kicker { color:var(--accent); font-size:12px; font-weight:750; letter-spacing:.14em; text-transform:uppercase; }
-h1 { margin:5px 0 3px; font-size:clamp(28px,6vw,40px); letter-spacing:-.04em; }
-.sub { color:var(--muted); margin:0; }
-.search { display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:0 14px; margin:22px 0 12px; }
-.search span { color:var(--muted); font-size:20px; }
-input { width:100%; padding:16px 0; border:0; outline:0; background:transparent; color:var(--text); font:inherit; }
-.meta { display:flex; justify-content:space-between; color:var(--muted); font-size:13px; margin:12px 2px; }
-ol { list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
-li { padding:12px 16px; background:var(--panel); border-bottom:1px solid var(--line); }
-li:last-child { border-bottom:0; }
-.num { display:inline-block; width:38px; color:var(--muted); font-variant-numeric:tabular-nums; }
-.empty { display:none; padding:24px; color:var(--muted); text-align:center; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
-footer { color:var(--muted); font-size:12px; margin-top:14px; }
+:root{
+  color-scheme:dark;--bg:#080c14;--text:#f4f6fb;--muted:#a8b1c2;
+  --line:rgba(255,255,255,.13);--glass:rgba(255,255,255,.075);
+  --glass2:rgba(255,255,255,.11);--accent:#ef626b;--blue:#8bb8ff;
+  --shadow:0 24px 70px rgba(0,0,0,.32)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;min-height:100vh;color:var(--text);
+ font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ background:
+ radial-gradient(ellipse at 12% 5%,rgba(83,112,180,.25),transparent 38%),
+ radial-gradient(ellipse at 88% 25%,rgba(179,74,100,.17),transparent 35%),
+ radial-gradient(ellipse at 50% 100%,rgba(52,90,130,.18),transparent 40%),var(--bg);
+ background-attachment:fixed
+}
+button,input{font:inherit}
+button{color:inherit}
+.shell{width:min(1120px,calc(100% - 32px));margin:26px auto 60px}
+.topbar{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:13px 16px;border:1px solid var(--line);border-radius:20px;
+ background:rgba(18,24,37,.62);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+ box-shadow:var(--shadow);position:sticky;top:12px;z-index:5
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;
+ background:linear-gradient(145deg,rgba(239,98,107,.9),rgba(104,126,190,.8));box-shadow:inset 0 1px 1px #ffffff70}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+nav{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.nav-btn,.action{
+ border:1px solid transparent;background:transparent;border-radius:12px;
+ padding:9px 12px;color:var(--muted);cursor:pointer;transition:.18s ease
+}
+.nav-btn:hover,.nav-btn.active{color:var(--text);background:var(--glass2);border-color:var(--line)}
+main{padding-top:28px}
+.hero{
+ position:relative;overflow:hidden;padding:clamp(25px,5vw,48px);
+ border:1px solid var(--line);border-radius:28px;
+ background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
+ backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:var(--shadow)
+}
+.hero:before{content:"";position:absolute;inset:-1px auto auto 8%;width:58%;height:1px;background:linear-gradient(90deg,transparent,#ffffff9c,transparent)}
+.eyebrow{color:#ff9298;text-transform:uppercase;letter-spacing:.17em;font-size:11px;font-weight:800}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.04;letter-spacing:-.055em;margin:8px 0 12px}
+h2{font-size:clamp(23px,4vw,31px);letter-spacing:-.035em;margin:0 0 7px}
+h3{margin:0 0 6px;font-size:17px}
+p{margin:0 0 12px}
+.lead{max-width:680px;color:var(--muted);font-size:16px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.action.primary{background:linear-gradient(135deg,#e75d68,#a84b68);border-color:#ffffff35;color:white;font-weight:750;box-shadow:0 8px 24px #d94b4b30}
+.action.secondary{background:var(--glass);border-color:var(--line);color:var(--text)}
+.action:hover{transform:translateY(-1px);filter:brightness(1.12)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.card,.section-panel{
+ border:1px solid var(--line);border-radius:20px;padding:20px;
+ background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+ box-shadow:0 14px 38px rgba(0,0,0,.17)
+}
+.card p,.muted{color:var(--muted)}
+.card-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:var(--glass2);border:1px solid var(--line);font-size:19px;margin-bottom:13px}
+.view{display:none}.view.active{display:block}
+.section-head{margin:12px 0 20px}
+.section-head p{color:var(--muted);max-width:720px}
+.search{
+ display:flex;align-items:center;gap:11px;padding:0 16px;margin:18px 0 10px;
+ border:1px solid #ffffff25;border-radius:16px;background:rgba(255,255,255,.085);
+ box-shadow:inset 0 1px 0 #ffffff1c,0 12px 35px #0003;
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)
+}
+.search span{font-size:21px;color:var(--muted)}
+.search input{width:100%;padding:16px 0;border:0;outline:0;background:transparent;color:var(--text);font:inherit}
+.search input::placeholder{color:#929bad}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;margin:12px 3px}
+.car-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.car-list li{
+ display:flex;align-items:center;min-width:0;gap:12px;padding:12px 14px;
+ border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.055);
+ transition:background .15s,border-color .15s
+}
+.car-list li:hover{background:rgba(255,255,255,.105);border-color:#ffffff35}
+.num{flex:0 0 34px;color:#8f9bad;font-variant-numeric:tabular-nums;font-size:12px}
+.car-name{overflow-wrap:anywhere}
+.empty{display:none;padding:25px;text-align:center;color:var(--muted);border:1px solid var(--line);border-radius:15px;background:var(--glass)}
+.info-list{display:grid;gap:10px;margin-top:17px}
+.info-item{padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.045)}
+.info-item p:last-child{margin-bottom:0}
+.note{margin-top:17px;padding:14px 16px;border-left:3px solid var(--accent);border-radius:8px;background:rgba(239,98,107,.075);color:#dce1eb}
+.faq details{padding:15px 0;border-bottom:1px solid var(--line)}
+.faq details:last-child{border:0}
+.faq summary{cursor:pointer;font-weight:700}
+.faq details p{color:var(--muted);margin:9px 0 0}
+footer{color:#8994a7;font-size:12px;text-align:center;margin:24px 0 0}
+@media(max-width:760px){
+ .shell{margin-top:12px}.topbar{align-items:flex-start;flex-direction:column;position:relative;top:auto}
+ nav{justify-content:flex-start;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+ .nav-btn{white-space:nowrap;font-size:13px;padding:8px 10px}
+ .grid{grid-template-columns:1fr}.car-list{grid-template-columns:1fr}
+ .hero{border-radius:22px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<header>
-<div class="kicker">cf · CarFigures</div>
-<h1>suggestion list</h1>
-<p class="sub">Check whether a car has already been suggested before submitting it.</p>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">CF</span><span>CarFigures<small>Community hub</small></span></div>
+  <nav aria-label="Main navigation">
+    <button class="nav-btn active" data-view="home">Home</button>
+    <button class="nav-btn" data-view="suggestions">Suggestion list</button>
+    <button class="nav-btn" data-view="guidelines">Guidelines</button>
+    <button class="nav-btn" data-view="how">How it works</button>
+    <button class="nav-btn" data-view="faq">FAQ</button>
+    <button class="nav-btn" data-view="updates">Updates</button>
+  </nav>
 </header>
-<label class="search"><span>⌕</span><input id="q" type="search" placeholder="Search car names…" autocomplete="off" autofocus></label>
-<div class="meta"><span id="count">Loading cars…</span><span>Names only</span></div>
-<ol id="results"></ol>
-<div class="empty" id="empty">No matching car found.</div>
-<footer>Search is instant. This page does not collect or send search terms anywhere.</footer>
+
+<main>
+<section class="view active" id="home">
+  <div class="hero">
+    <div class="eyebrow">cf · CarFigures</div>
+    <h1>Community hub.</h1>
+    <p class="lead">A central place for CarFigures information, suggestion guidelines and the current car suggestion list. Check here before suggesting a car to help keep the list tidy.</p>
+    <div class="hero-actions">
+      <button class="action primary" data-go="suggestions">Browse suggestion list</button>
+      <button class="action secondary" data-go="guidelines">Read guidelines</button>
+    </div>
+  </div>
+  <div class="grid">
+    <article class="card"><div class="card-icon">⌕</div><h3>Suggestion list</h3><p>Search existing car suggestions before submitting a new one through the bot.</p><button class="action secondary" data-go="suggestions">Open list →</button></article>
+    <article class="card"><div class="card-icon">▤</div><h3>Suggestion guidelines</h3><p>Read the community guidance before using the suggestion command.</p><button class="action secondary" data-go="guidelines">Read guidelines →</button></article>
+    <article class="card"><div class="card-icon">ⓘ</div><h3>How it works</h3><p>A quick explanation of what this website is for and how to use it.</p><button class="action secondary" data-go="how">Learn more →</button></article>
+  </div>
+</section>
+
+<section class="view" id="suggestions">
+  <div class="section-head"><div class="eyebrow">Car database</div><h2>Suggestion list</h2><p>Search the existing names before submitting a car through the CarFigures bot. The numbers update automatically when the list changes.</p></div>
+  <label class="search"><span>⌕</span><input id="q" type="search" placeholder="Search car names…" autocomplete="off"></label>
+  <div class="meta"><span id="count">Loading cars…</span><span>Names only</span></div>
+  <ol class="car-list" id="results"></ol>
+  <div class="empty" id="empty">No matching car found.</div>
+</section>
+
+<section class="view" id="guidelines">
+  <div class="section-head"><div class="eyebrow">Before you suggest</div><h2>Suggestion guidelines</h2><p>Use these checks to help avoid duplicate or unclear suggestions.</p></div>
+  <div class="section-panel">
+    <div class="info-list">
+      <article class="info-item"><h3>1. Check the list first</h3><p>Search the suggestion list to see whether the car has already been suggested.</p></article>
+      <article class="info-item"><h3>2. Use the correct car name</h3><p>Include the manufacturer and model. Add a generation, trim or special edition when it helps identify the exact car.</p></article>
+      <article class="info-item"><h3>3. Avoid duplicate entries</h3><p>Check spelling variations and alternate names before submitting. A different spelling does not necessarily mean it is a different car.</p></article>
+      <article class="info-item"><h3>4. Use the existing bot command</h3><p>This website is an information and lookup page. Submit suggestions using the official CarFigures suggestion command in Discord.</p></article>
+    </div>
+    <div class="note">These are general checking guidelines, not a statement of the bot's acceptance criteria. Follow any additional rules posted by the CarFigures team.</div>
+  </div>
+</section>
+
+<section class="view" id="how">
+  <div class="section-head"><div class="eyebrow">Quick guide</div><h2>How this website works</h2><p>A simple companion page for the CarFigures community.</p></div>
+  <div class="section-panel">
+    <div class="info-list">
+      <article class="info-item"><h3>What is this website?</h3><p>It is a public information page for CarFigures. It provides a searchable list of cars that have already been suggested, along with community guidance.</p></article>
+      <article class="info-item"><h3>How do I search?</h3><p>Open Suggestion List and type any part of a car's name into the search field. Matching entries appear immediately.</p></article>
+      <article class="info-item"><h3>How do I suggest a car?</h3><p>First check the list. If you cannot find the car, use the existing suggestion command in the CarFigures Discord server.</p></article>
+      <article class="info-item"><h3>Does searching send my data?</h3><p>No. Search happens locally in your browser. Search terms are not sent to this website's owner by the page.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="faq">
+  <div class="section-head"><div class="eyebrow">Help centre</div><h2>Frequently asked questions</h2><p>Quick answers about the suggestion list.</p></div>
+  <div class="section-panel faq">
+    <details><summary>Does appearing on this list mean a car is in the game?</summary><p>No. This page is a list of existing suggestions. It does not confirm that a car has been accepted or added to CarFigures.</p></details>
+    <details><summary>Why can't I find a car?</summary><p>Try searching a shorter part of its name or check the spelling. If it is still not listed, use the official suggestion command and follow the server's rules.</p></details>
+    <details><summary>Why did the numbering change?</summary><p>Numbers are generated from the current order of the list. They are display positions, not permanent car IDs.</p></details>
+    <details><summary>Can I add or edit cars on this website?</summary><p>No. The public website is read-only. Suggestions should still be submitted through the official bot command.</p></details>
+    <details><summary>How often is the list updated?</summary><p>The list changes when its maintainer updates the website files. It may not reflect every recent suggestion immediately.</p></details>
+  </div>
+</section>
+
+<section class="view" id="updates">
+  <div class="section-head"><div class="eyebrow">What's new</div><h2>Announcements & updates</h2><p>Information about changes to this community website.</p></div>
+  <div class="section-panel">
+    <article class="info-item"><h3>Community hub layout</h3><p>The suggestion list now sits alongside guidelines, a quick guide and frequently asked questions in one place.</p></article>
+    <div class="note">For official game or bot announcements, check the CarFigures Discord server. This page is not a live announcement feed.</div>
+  </div>
+</section>
 </main>
+<footer>cf · CarFigures Community Hub · Search runs locally in your browser.</footer>
+</div>
+
 <script>
+const buttons = [...document.querySelectorAll('[data-view]')];
+const views = [...document.querySelectorAll('.view')];
+function showView(name) {
+  views.forEach(view => view.classList.toggle('active', view.id === name));
+  buttons.forEach(button => button.classList.toggle('active', button.dataset.view === name));
+  if (name === 'suggestions') document.getElementById('q').focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+buttons.forEach(button => button.addEventListener('click', () => showView(button.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => showView(button.dataset.go)));
+
 let cars = [];
 const q = document.getElementById('q');
 const results = document.getElementById('results');
 const count = document.getElementById('count');
 const empty = document.getElementById('empty');
-
 function render() {
   const term = q.value.trim().toLocaleLowerCase();
-  const matches = cars
-    .map((name, index) => ({ name, index }))
-    .filter(item => item.name.toLocaleLowerCase().includes(term));
-
-  results.replaceChildren(...matches.map(({ name, index }) => {
-    const li = document.createElement('li');
-    const num = document.createElement('span');
-    num.className = 'num';
-    num.textContent = String(index + 1).padStart(3, '0');
-    li.append(num, document.createTextNode(name));
+  const matches = cars.map((name,index)=>({name,index}))
+    .filter(item=>item.name.toLocaleLowerCase().includes(term));
+  results.replaceChildren(...matches.map(({name,index})=>{
+    const li=document.createElement('li');
+    const num=document.createElement('span');
+    num.className='num';
+    num.textContent=String(index+1).padStart(3,'0');
+    const label=document.createElement('span');
+    label.className='car-name';
+    label.textContent=name;
+    li.append(num,label);
     return li;
   }));
-
-  count.textContent = `${matches.length} of ${cars.length} cars`;
-  empty.style.display = matches.length ? 'none' : 'block';
+  count.textContent=`${matches.length} of ${cars.length} cars`;
+  empty.style.display=matches.length?'none':'block';
 }
-
 fetch('cars.txt')
-  .then(res => {
-    if (!res.ok) throw new Error('Could not load cars.txt');
-    return res.text();
-  })
-  .then(text => {
-    cars = text
-      .split(/\r?\n/)
-      .map(line => line.trim())
-      .filter(Boolean);
-    render();
-  })
-  .catch(() => {
-    count.textContent = 'Error loading list';
-    empty.textContent = 'Could not load cars.txt. Make sure it is in the same folder as index.html.';
-    empty.style.display = 'block';
-  });
-
-q.addEventListener('input', render);
+ .then(response=>{if(!response.ok)throw new Error('Could not load cars.txt');return response.text();})
+ .then(text=>{cars=text.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);render();})
+ .catch(()=>{
+   count.textContent='Error loading list';
+   empty.textContent='Could not load cars.txt. Make sure it is uploaded beside index.html in the repository root.';
+   empty.style.display='block';
+ });
+q.addEventListener('input',render);
 </script>
 </body>
 </html>

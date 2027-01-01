@@ -38,7 +38,7 @@
       overflow-x: hidden;
     }
 
-    /* Wallpaper Backdrop Layer (no rims/wheels) */
+    /* Background Wallpaper Layer (loaded silently from wallpapers.json) */
     .wallpaper-layer {
       position: fixed;
       inset: 0;
@@ -47,7 +47,6 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      transition: background-image 0.5s var(--spring);
     }
     .wallpaper-layer::after {
       content: "";
@@ -263,36 +262,6 @@
       font-size: 12px;
     }
 
-    .wp-bar {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .wp-select, .wp-btn {
-      cursor: pointer;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(14, 16, 24, 0.45);
-      color: rgba(245, 246, 248, 0.9);
-      font: inherit;
-      font-size: 11.5px;
-      outline: none;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    .wp-select option {
-      background: #10121a;
-      color: #f5f6f8;
-    }
-    .wp-select:hover, .wp-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: var(--line-bright);
-    }
-    #wp-local-input { display: none; }
-
     /* Section Headings */
     .section-head {
       display: flex;
@@ -446,13 +415,6 @@
           <div class="wrapped-footer">
             <span>CarFigures</span>
             <span id="stats-updated">Statistics provided by the CarFigures team</span>
-            <div class="wp-bar">
-              <select class="wp-select" id="wp-select" aria-label="Choose wallpaper">
-                <option value="">Default Dark</option>
-              </select>
-              <label class="wp-btn" for="wp-local-input">Pick Image</label>
-              <input id="wp-local-input" type="file" accept="image/*">
-            </div>
           </div>
         </div>
       </section>
@@ -476,55 +438,21 @@
   </div>
 
   <script>
-    /* Pull Wallpapers from wallpapers.json */
+    /* Silently load the wallpaper from wallpapers.json */
     const wallpaperLayer = document.getElementById('wallpaper-layer');
-    const wpSelect = document.getElementById('wp-select');
-    const wpLocalInput = document.getElementById('wp-local-input');
-    let localBlobUrl = '';
-
-    function applyWallpaper(url) {
-      if (localBlobUrl && url !== localBlobUrl) {
-        URL.revokeObjectURL(localBlobUrl);
-        localBlobUrl = '';
-      }
-      wallpaperLayer.style.backgroundImage = url ? `url("${url}")` : '';
-    }
 
     fetch('wallpapers.json')
       .then(response => response.ok ? response.json() : null)
       .then(data => {
         const list = Array.isArray(data) ? data : data?.wallpapers;
         if (!Array.isArray(list) || !list.length) return;
-
-        list.forEach((item, index) => {
-          const url = typeof item === 'string' ? item : item?.url;
-          if (!url) return;
-          const label = (typeof item === 'object' && item.name) ? item.name : `Wallpaper ${index + 1}`;
-          const option = document.createElement('option');
-          option.value = url;
-          option.textContent = label;
-          wpSelect.appendChild(option);
-        });
-
-        const firstUrl = wpSelect.options[1]?.value;
-        if (firstUrl) {
-          wpSelect.value = firstUrl;
-          applyWallpaper(firstUrl);
+        const first = list[0];
+        const url = typeof first === 'string' ? first : first?.url;
+        if (url) {
+          wallpaperLayer.style.backgroundImage = `url("${url}")`;
         }
       })
       .catch(() => {});
-
-    wpSelect.addEventListener('change', () => {
-      applyWallpaper(wpSelect.value);
-    });
-
-    wpLocalInput.addEventListener('change', () => {
-      const file = wpLocalInput.files?.[0];
-      if (!file) return;
-      if (localBlobUrl) URL.revokeObjectURL(localBlobUrl);
-      localBlobUrl = URL.createObjectURL(file);
-      applyWallpaper(localBlobUrl);
-    });
 
     /* Existing Site Logic */
     const pages = [...document.querySelectorAll('.page')];

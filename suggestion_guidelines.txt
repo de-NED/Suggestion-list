@@ -1,0 +1,115 @@
+CarFigures Suggestion Guidelines
+
+Read these guidelines before submitting a car suggestion. Incorrectly formatted or ineligible suggestions may be rejected.
+
+1. Suggestion Formatting
+
+Please follow the required formats when submitting vehicle information.
+
+HP and KG
+
+* Separate HP and KG values with a semicolon (;).
+* HP represents the vehicle’s horsepower.
+* KG represents the vehicle’s weight in kilograms.
+
+HP and ATK
+In CarFigures, the stats are represented as follows:
+
+* HP (Health Points) = KG (Vehicle Weight)
+* ATK (Attack) = Horsepower
+
+Catchnames
+
+* Separate multiple catchnames using a semicolon (;).
+
+Rarity
+
+* Rarity values must use decimal notation.
+* Examples: 1.0, 20.0, 50.0.
+
+2. Economy, Flags, and Other Selections
+
+Discord limits the number of rows available in selection menus to 25. Because of this, some flags, countries, regimes, groups, and other options may not be available in the menus.
+
+If the option you need is missing:
+
+1. Select any available option.
+2. Include the correct information in your suggestion’s comments.
+
+The selected option does not need to represent the correct information if it is unavailable in the menu. Make sure the correct details are provided in your comments.
+
+3. Suggestions We Are Not Accepting
+
+The following suggestion types are currently not accepted:
+
+* Revamps
+* Cards
+* Economy suggestions
+
+Do not submit suggestions for these categories. Repeated submissions after being warned may result in consequences.
+
+4. Vehicle Image and Stock Requirements
+
+All suggested vehicles must be shown in their original factory condition.
+
+Allowed:
+
+* Factory-standard vehicles.
+* Factory performance models.
+* Original factory options and equipment.
+
+Not allowed:
+
+* Modified vehicles.
+* Aftermarket parts or accessories.
+* Aftermarket wheels.
+* Body kits.
+* Tuning or custom builds.
+* Garage builds.
+* Restomods.
+* Any other non-factory modifications.
+
+Images showing modified or non-stock vehicles may be rejected or deleted.
+
+NSFW content is strictly prohibited.
+
+5. Eligible Vehicles
+
+Vehicles we accept:
+
+* Passenger cars.
+* Sports cars and supercars.
+* SUVs and crossovers.
+* Minivans.
+* Pickup trucks.
+* Police and emergency vehicles.
+* Other official road-going vehicles.
+* Other road-going consumer and utility vehicles.
+
+Vehicles we do not accept:
+
+* Public transit vehicles.
+* Military vehicles.
+* Commercial trucks and fleet vehicles.
+* Construction and agricultural machinery.
+* Trains.
+* Bikes and motorcycles.
+* Planes and aircraft.
+* Boats and watercraft.
+* Industrial equipment.
+
+6. Before Submitting
+
+Before sending your suggestion:
+
+* Double-check the vehicle’s information and specifications.
+* Make sure the vehicle meets the inclusion requirements.
+* Check the existing suggestion list to avoid duplicates.
+
+Duplicate suggestions may be rejected if the vehicle is already planned or taken.
+
+7. Final Notes
+
+* Credits will be given to the creators.
+* Submitting a vehicle does not guarantee its inclusion in CarFigures.
+* Submitted stats and details are not guaranteed to be used. The team will determine the final stats and details when the vehicle is added.

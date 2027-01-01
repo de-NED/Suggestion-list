@@ -20,8 +20,8 @@
       --accent-glow: rgba(255, 69, 87, 0.35);
       --shadow-modal: 0 32px 84px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
       --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      --blur-modal: blur(34px) saturate(185%);
-      --blur-card: blur(26px) saturate(175%);
+      --blur-modal: blur(18px) saturate(140%);
+      --blur-card: blur(12px) saturate(130%);
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -129,7 +129,7 @@
     .page { display: none; }
     .page.active {
       display: block;
-      animation: pageReveal 0.45s var(--spring);
+      animation: pageReveal 0.28s var(--spring);
     }
     @keyframes pageReveal {
       from { opacity: 0; transform: translateY(12px) scale(0.99); }

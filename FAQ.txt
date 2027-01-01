@@ -1,0 +1,62 @@
+Frequently Asked Questions
+
+**1. Is cross-trading allowed?**
+> Yes. However, you’re advised to use a trusted middleman, such as a CarFigures team member. You can do this by opening a ticket or messaging them directly.
+
+**2. I got blacklisted. What do I do?**
+> Open a ticket and be ready to provide any requested information, such as proof that you didn’t do anything wrong.
+
+**3. I lost access to my account. How do I recover my cars?**
+> Open a ticket and be ready to provide proof of ownership. You may only request a car transfer once every 6 months.
+
+**4. I can’t talk in the server. Why?**
+> Something on your profile, such as your name, username, or profile picture, may have triggered AutoMod.
+
+**5. What types of vehicles can be suggested?**
+> Passenger cars, sports cars, supercars, SUVs, crossovers, minivans, pickups, consumer utility vehicles, commercial road vehicles, police vehicles, emergency vehicles, and other official road vehicles.
+
+**6. What vehicles cannot be suggested?**
+> Public transit and coach buses, military vehicles, construction and agricultural machinery, trains, planes, boats, and industrial equipment.
+
+**7. Are submitted stats and descriptions final?**
+> No. The team will handle the final stats and details when the vehicle is added.
+
+**8. What counts as a unique car?**
+> A car is unique if it’s fundamentally a different model, generation, or body style.
+
+**9. Do different trims or packages count?**
+> No. Trims, packages, options, bumpers, spoilers, wheels, and similar cosmetic changes are dupes.
+
+**10. What if it has a different engine?**
+> If it’s simply an engine option for the same model, it’s a dupe.
+
+**11. What about facelifts or small yearly changes?**
+> They’re dupes. Minor updates don’t make a new car.
+
+**12. What if it has a different name or badge?**
+> If it’s essentially the same car underneath, it’s a dupe.
+
+**13. What about different generations?**
+> Different generations are unique cars. For example, an F10 M5 and a G90 M5 are separate.
+
+**14. What about different body styles?**
+> Different body styles are unique cars. For example, a sedan, hatchback, coupe, wagon, or convertible counts separately. Minor bodywork changes do not.
+
+**15. What about race versions?**
+> Different race specifications of the same underlying car are dupes. Racing in a different series doesn’t automatically make it a different car.
+
+**16. What’s the easiest way to tell if something is a dupe?**
+> If the difference is mainly trim, styling, options, or specification → DUPE.
+> If it’s a fundamentally different model, generation, or body style → UNIQUE.
+
+**17. What if I’m not sure?**
+> you can ping staff to confirm 
+
+**18. Can I suggest a possible dupe?**
+> Yes, but ping a mod before making the suggestion.
+
+**19. What if we already have two cars that turn out to be basically the same?**
+> Please don’t ask me, “But we already have these two X cars, and they’re the same.” I wasn’t there to save the day. I can’t delete them either, so let them be.
+
+20. **Can I suggest cars on someone else’s behalf or reserve suggestions?**
+> No. Credits are given to the user who submits the suggestion. Empty or incomplete suggestions made to reserve a car are prohibited and can lead to a blacklist from the channel.

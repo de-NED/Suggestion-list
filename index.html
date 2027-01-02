@@ -10,7 +10,7 @@
       color-scheme: dark;
       --bg: #06070c;
       --glass-modal: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.035) 52%, rgba(255, 255, 255, 0.07) 100%);
-      --glass-tile: linear-gradient(150deg, rgba(255, 255, 255, 0.11) 0%, rgba(10, 12, 18, 0.38) 100%);
+      --glass-tile: linear-gradient(150deg, rgba(255, 255, 255, 0.11) 0%, rgba(10, 12, 18, 0.55) 100%);
       --glass-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%);
       --line: rgba(255, 255, 255, 0.16);
       --line-bright: rgba(255, 255, 255, 0.32);
@@ -75,7 +75,7 @@
       padding: 10px 14px 10px 22px;
       margin-bottom: 32px;
       border-radius: 999px;
-      background: rgba(14, 16, 24, 0.54);
+      background: rgba(14, 16, 24, 0.62);
       border: 1px solid var(--line);
       box-shadow: var(--shadow-card);
       backdrop-filter: var(--blur-modal);
@@ -112,7 +112,7 @@
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.28s var(--spring);
+      transition: all 0.22s var(--spring);
     }
     nav button:hover {
       color: #ffffff;
@@ -132,7 +132,7 @@
       animation: pageReveal 0.28s var(--spring);
     }
     @keyframes pageReveal {
-      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -199,7 +199,7 @@
       font-weight: 400;
     }
 
-    /* Liquid Glass Stat Tiles */
+    /* Liquid Glass Stat Tiles (lightweight blur-free surface for smoother mobile FPS) */
     .stats {
       position: relative;
       z-index: 1;
@@ -212,16 +212,14 @@
       padding: 22px 18px 20px;
       border-radius: 24px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: var(--glass-tile);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(10, 12, 18, 0.72) 100%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px rgba(0, 0, 0, 0.24);
-      backdrop-filter: var(--blur-card);
-      -webkit-backdrop-filter: var(--blur-card);
-      transition: transform 0.35s var(--spring), border-color 0.35s ease, box-shadow 0.35s ease;
+      will-change: transform;
+      transition: transform 0.28s var(--spring), border-color 0.28s ease;
     }
     .stat:hover {
       transform: translateY(-4px);
       border-color: var(--line-bright);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 18px 36px rgba(0, 0, 0, 0.36);
     }
     .stat-value {
       display: block;
@@ -245,6 +243,36 @@
       border-radius: 99px;
       background: linear-gradient(90deg, var(--accent), rgba(255, 69, 87, 0.3));
       box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* Events Block Inside Home Card */
+    .events-box {
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+      padding: 20px 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(10, 12, 18, 0.68) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    .events-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .events-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .events-list li + li {
+      margin-top: 6px;
     }
 
     .wrapped-footer {
@@ -285,8 +313,8 @@
       font-size: 12.5px;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: var(--blur-card);
+      -webkit-backdrop-filter: var(--blur-card);
     }
 
     /* Liquid Glass Search Bar */
@@ -298,16 +326,16 @@
       border: 1px solid var(--line);
       outline: none;
       color: var(--text);
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(14, 16, 24, 0.62);
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.22);
       backdrop-filter: var(--blur-card);
       -webkit-backdrop-filter: var(--blur-card);
       font: inherit;
-      transition: all 0.25s var(--spring);
+      transition: all 0.22s var(--spring);
     }
     .search::placeholder { color: rgba(245, 246, 248, 0.48); }
     .search:focus {
-      background: rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.12);
       border-color: var(--line-bright);
       box-shadow: 0 0 0 4px rgba(255, 69, 87, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
@@ -317,7 +345,7 @@
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 28px;
-      background: var(--glass-surface);
+      background: rgba(14, 16, 24, 0.66);
       box-shadow: var(--shadow-card);
       backdrop-filter: var(--blur-card);
       -webkit-backdrop-filter: var(--blur-card);
@@ -329,7 +357,7 @@
       padding: 13px 20px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       min-height: 52px;
-      transition: background 0.2s ease;
+      transition: background 0.18s ease;
     }
     .car:hover { background: rgba(255, 255, 255, 0.06); }
     .car:last-child { border-bottom: 0; }
@@ -358,7 +386,7 @@
       padding: 26px 28px;
       border: 1px solid var(--line);
       border-radius: 28px;
-      background: var(--glass-surface);
+      background: rgba(14, 16, 24, 0.66);
       color: rgba(245, 246, 248, 0.9);
       line-height: 1.65;
       box-shadow: var(--shadow-card);
@@ -384,6 +412,7 @@
       .stats { gap: 10px; }
       .stat { padding: 18px 14px 16px; border-radius: 20px; }
       .stat-value { font-size: clamp(24px, 7vw, 32px); }
+      .events-box { padding: 16px 18px; border-radius: 20px; }
       h2 { font-size: 24px; }
       .wrapped-footer { align-items: flex-start; flex-direction: column; }
     }
@@ -407,11 +436,19 @@
       <section class="page active" id="home">
         <div class="wrapped">
           <p class="eyebrow">CarFigures statistics</p>
-          <h1>CF <span>Wrapped</span></h1>
+          <h1>CF <span>Overview</span></h1>
           <p class="intro">A snapshot of the CarFigures community.</p>
           <div class="stats" id="stats-grid" aria-live="polite">
             <div class="stat"><span class="stat-value">—</span><span class="stat-label">Loading statistics</span><div class="stat-rule"></div></div>
           </div>
+
+          <div class="events-box">
+            <div class="events-title">Events</div>
+            <ul class="events-list" id="events-list">
+              <li>No active events right now.</li>
+            </ul>
+          </div>
+
           <div class="wrapped-footer">
             <span>CarFigures</span>
             <span id="stats-updated">Statistics provided by the CarFigures team</span>

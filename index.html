@@ -491,7 +491,7 @@
       })
       .catch(() => {});
 
-    /* Existing Site Logic */
+    /* Navigation Logic */
     const pages = [...document.querySelectorAll('.page')];
     const navButtons = [...document.querySelectorAll('nav button')];
 
@@ -508,6 +508,7 @@
       });
     });
 
+    /* Load stats.json */
     const statGrid = document.getElementById('stats-grid');
     const statUpdated = document.getElementById('stats-updated');
     const statDefinitions = [
@@ -546,6 +547,30 @@
         statGrid.innerHTML = '<div class="empty" style="grid-column:1/-1">Could not load stats.json. Check that the file is uploaded beside index.html.</div>';
       });
 
+    /* Load events.json */
+    const eventsList = document.getElementById('events-list');
+
+    function renderEvents(data) {
+      const items = Array.isArray(data) ? data : data?.events;
+      if (!Array.isArray(items) || !items.length) {
+        eventsList.innerHTML = '<li>No active events right now.</li>';
+        return;
+      }
+      eventsList.replaceChildren(...items.map(text => {
+        const li = document.createElement('li');
+        li.textContent = String(text);
+        return li;
+      }));
+    }
+
+    fetch('events.json')
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (data) renderEvents(data);
+      })
+      .catch(() => {});
+
+    /* Load cars.txt & Search */
     let cars = [];
     const carList = document.getElementById('car-list');
     const carCount = document.getElementById('car-count');
@@ -586,6 +611,7 @@
 
     search.addEventListener('input', renderCars);
 
+    /* Load Guidelines & FAQ */
     function loadTextFile(filename, targetId) {
       fetch(filename)
         .then(response => response.ok ? response.text() : '')
